@@ -1,3 +1,14 @@
+## 1.5.7 (2026-12-08)
+
+- Port the Python helper scripts to Python 3
+- Correct the manual: broken code examples, inaccurate descriptions,
+  typos and outdated links
+- Do not load GAPDoc when loading the package
+- The test suite no longer needs the SmallGrp package
+- Require GAP 4.10 or later
+- The package is now maintained by the GAP Team, at
+  https://github.com/gap-packages/jupyterviz
+
 ## 1.5.1 (2019-03-28)
 
 - Point release with a bug fix regarding rendering graphs from the REPL.

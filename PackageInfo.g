@@ -28,8 +28,8 @@ SetPackageInfo( rec(
 
 PackageName := "JupyterViz",
 Subtitle    := "Visualization Tools for Jupyter and the GAP REPL",
-Version     := "1.5.6",
-Date        := "16/08/2022", # Release date of current version, dd/mm/yyyy
+Version     := "1.5.7",
+Date        := "08/12/2026", # Release date of current version, dd/mm/yyyy
 License     := "GPL-2.0-or-later",
 
 
