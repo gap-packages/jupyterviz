@@ -1,168 +1,103 @@
 #############################################################################
+##  
+##  Demo PackageInfo.g for the GitHubPagesForGAP
 ##
-##  PackageInfo.g for the package `JupyterViz'               Nathan Carter
-##  (copied and edited from the Example package)
-##
-##  This file contains meta-information on the package. It is used by
-##  the package loading mechanism and the upgrade mechanism for the
-##  redistribution of the package via the GAP website.
-##
-##  For the LoadPackage mechanism in GAP >= 4.5 the minimal set of needed
-##  entries is .PackageName, .Version, and .AvailabilityTest, and an error
-##  will occur if any of them is missing. Other important entries are
-##  .PackageDoc and .Dependencies. The other entries are relevant if the
-##  package will be distributed for other GAP users, in particular if it
-##  will be redistributed via the GAP Website.
-##
-##  With a new release of the package at least the entries .Version, .Date
-##  and .ArchiveURL must be updated.
 
 SetPackageInfo( rec(
 
+PackageName := "GitHubPagesForGAP",
 
-#########
-#
-#  Name and version
-#
-#########
-
-PackageName := "JupyterViz",
-Subtitle    := "Visualization Tools for Jupyter and the GAP REPL",
-Version     := "1.5.6",
-Date        := "16/08/2022", # Release date of current version, dd/mm/yyyy
-License     := "GPL-2.0-or-later",
-
-
-#########
-#
-#  Topic and dependencies
-#
-#########
-
-##  Status information. Currently the following cases are recognized:
-##    "accepted"      for successfully refereed packages
-##    "submitted"     for packages submitted for the refereeing
-##    "deposited"     for packages for which the GAP developers agreed
-##                    to distribute them with the core GAP system
-##    "dev"           for development versions of packages
-##    "other"         for all other packages
-Status := "deposited",
-##  If this package is refereed and accepted, you must provide:
-# CommunicatedBy := "Person Name (Place Name)",
-# AcceptDate := "mm/yyyy",
-
-Keywords := [
-  "Jupyter Notebook", "visualization", "graph", "plot", "chart", "HTML", "JavaScript"
-],
-
-Dependencies := rec(
-  GAP := ">= 4.9",
-  NeededOtherPackages := [
-    [ "json",          "2.0.0"   ],
-    [ "GAPDoc",        "1.3"     ]
-  ],
-  SuggestedOtherPackages := [ ]
-),
-
-
-#########
-#
-#  URLs
-#
-#########
-
-PackageWWWHome   := Concatenation( "https://nathancarter.github.io/",
-                                   LowercaseString( ~.PackageName ) ),
-##  Later, if this becomes part of GAP, use:
-##  Concatenation( "https://gap-packages.github.io/", LowercaseString( ~.PackageName ) ),
-SourceRepository := rec( Type := "git",
-                         URL  := Concatenation( "https://github.com/nathancarter/",
-                                                LowercaseString( ~.PackageName ) ) ),
-IssueTrackerURL  := Concatenation( ~.SourceRepository.URL, "/issues" ),
-SupportEmail     := "ncarter@bentley.edu",
-README_URL       := Concatenation( ~.PackageWWWHome, "/README.md" ),
-PackageInfoURL   := Concatenation( ~.PackageWWWHome, "/PackageInfo.g" ),
-
-##  URL of the archive(s) of the current package release, but *without*
-##  the format extension(s), like '.tar.gz' or '-win.zip', which are given next.
-##  The archive file name *must be changed* with each version of the archive
-##  (and probably somehow contain the package name and version).
-##  The paths of the files in the archive must begin with the name of the
-##  directory containing the package (in our "example" probably:
-##  example/init.g, ...    or example-3.3/init.g, ...  )
-ArchiveURL := Concatenation( ~.SourceRepository.URL,
-                             "/releases/download/v", ~.Version, "/",
-                             LowercaseString( ~.PackageName ), "-", ~.Version ),
-ArchiveFormats := ".tar.gz",
-
-
-#########
-#
-#  Contact info
-#
-#########
+Subtitle := "A GitHub Pages generator for GAP packages",
+Version := "0.4",
+Date := "10/04/2025", # dd/mm/yyyy format
+License := "0BSD",
 
 Persons := [
   rec(
-    FirstNames    := "Nathan",
-    LastName      := "Carter",
+    LastName      := "Horn",
+    FirstNames    := "Max",
     IsAuthor      := true,
     IsMaintainer  := true,
-    Email         := "ncarter@bentley.edu",
-    WWWHome       := "http://nathancarter.github.io",
-    PostalAddress := Concatenation( [
-                       "175 Forest St.\n",
-                       "Waltham, MA  02452\n",
-                       "USA" ] ),
-    Place         := "Waltham",
-    Institution   := "Bentley University"
-  )
+    Email         := "mhorn@rptu.de",
+    WWWHome       := "https://www.quendi.de/math",
+    GitHubUsername:= "fingolfin",
+    PostalAddress := Concatenation(
+                       "Fachbereich Mathematik\n",
+                       "RPTU Kaiserslautern-Landau\n",
+                       "Gottlieb-Daimler-Straße 48\n",
+                       "67663 Kaiserslautern\n",
+                       "Germany" ),
+    Place         := "Kaiserslautern, Germany",
+    Institution   := "RPTU Kaiserslautern-Landau"
+  ),
+
+  rec(
+    LastName      := "Thor",
+    FirstNames    := "A. U.",
+    IsAuthor      := true,
+    IsMaintainer  := false,
+    #Email         := "author@example.com",
+  ),
+
+  rec(
+    LastName      := "Itor",
+    FirstNames    := "Jan",
+    IsAuthor      := false,
+    IsMaintainer  := true,
+    #Email         := "janitor@example.com",
+  ),
 ],
 
+Status := "other",
 
-#########
-#
-#  Documentation
-#
-#########
+# The following are not strictly necessary in your own PackageInfo.g
+# (in the sense that update.g only looks at the usual fields
+# like PackageWWWHome, ArchiveURL etc.). But they are convenient
+# if you use exactly the scheme for your package website that we propose.
+GithubUser := "gap-system",
+GithubRepository := ~.PackageName,
+GithubWWW := Concatenation("https://github.com/", ~.GithubUser, "/", ~.GithubRepository),
 
-##  Provide a short (up to a few lines) abstract in HTML format, explaining
-##  the package content. This text will be displayed on the package overview
-##  Web page. Please use '<span class="pkgname">GAP</span>' for GAP and
-##  '<span class="pkgname">MyPKG</span>' for specifing package names.
-##
-# AbstractHTML := "This package provides  a collection of functions for \
-# computing the Smith normal form of integer matrices and some related \
-# utilities.",
-AbstractHTML :=
-  "The <span class=\"pkgname\">JupyterViz</span> package \
-   adds visualization tools for use in Jupyter Notebooks \
-   or from the GAP REPL.  Those tools can be used to make \
-   charts, graphs, and arbitrary other visualizations.",
+PackageWWWHome := Concatenation("https://", ~.GithubUser, ".github.io/", ~.GithubRepository, "/"),
+README_URL     := Concatenation( ~.PackageWWWHome, "README.md" ),
+PackageInfoURL := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
+# The following assumes you are using the Github releases system. If not, adjust
+# it accordingly.
+ArchiveURL     := Concatenation(~.GithubWWW,
+                    "/releases/download/v", ~.Version, "/",
+                    ~.GithubRepository, "-", ~.Version),
+
+ArchiveFormats := ".tar.gz .tar.bz2",
+
+AbstractHTML := 
+  "This is a pseudo package that contains no actual\
+  <span class=\"pkgname\">GAP</span> code. Instead, it is a template for other\
+  GAP packages that allows to quickly setup GitHub Pages.",
 
 PackageDoc := rec(
-  BookName  := "JupyterViz",
-  ArchiveURLSubset := [ "doc" ],
-  HTMLStart := "doc/chap0_mj.html",
+  BookName  := "GitHubPagesForGAP",
+  ArchiveURLSubset := ["doc"],
+  HTMLStart := "doc/chap0.html",
   PDFFile   := "doc/manual.pdf",
   SixFile   := "doc/manual.six",
-  LongTitle := "Visualization Tools for Jupyter and the GAP REPL",
+  LongTitle := "A GitHub Pages generator for GAP packages",
 ),
 
+# The following dependencies are fake and for testing / demo purposes
+Dependencies := rec(
+  GAP := ">=4.8.1",
+  NeededOtherPackages := [
+    ["GAPDoc", ">= 1.2"],
+    ["IO", ">= 4.1"],
+  ],
+  SuggestedOtherPackages := [["orb", ">= 4.2"]],
+  ExternalConditions := []
+),
 
-#########
-#
-#  Tests
-#
-#########
-
-##  Provide a test function for the availability of this package.
-##  For packages containing nothing but GAP code, just say 'ReturnTrue' here.
-##  With the package loading mechanism of GAP >=4.4, the availability
-##  tests of other packages, as given under .Dependencies above, will be
-##  done automatically and need not be included in this function.
-##
 AvailabilityTest := ReturnTrue,
-TestFile := "tst/testall.g"
 
-) );
+Keywords := ["GitHub Pages", "GAP"]
+
+));
+
+
